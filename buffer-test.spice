@@ -1,0 +1,67 @@
+* Buffer PEX Simulation
+.lib /usr/local/share/pdk/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+
+* Supply voltage
+Vdd vdd 0 DC 1.8
+
+* Input pulse (rail-to-rail square wave, 20ps rise/fall time)
+Vin in 0 pulse(0 1.8 0p 20p 20p 1n 2n)
+
+* Buffer PEX netlist (extracted from layout)
+.subckt BUFFER in out vdd Vss
+X0 a_15_18# in vdd vdd sky130_fd_pr__pfet_01v8 ad=0.378 pd=3.12 as=0.378 ps=3.12 w=1.26 l=0.15
+X1 out a_15_18# Vss Vss sky130_fd_pr__nfet_01v8 ad=0.126 pd=1.44 as=0.126 ps=1.44 w=0.42 l=0.15
+X2 out a_15_18# vdd vdd sky130_fd_pr__pfet_01v8 ad=0.378 pd=3.12 as=0.378 ps=3.12 w=1.26 l=0.15
+X3 a_15_18# in Vss Vss sky130_fd_pr__nfet_01v8 ad=0.126 pd=1.44 as=0.126 ps=1.44 w=0.42 l=0.15
+* Parasitic capacitances
+C0 out vdd 0.12461f
+C1 in a_15_18# 0.05634f
+C2 vdd a_15_18# 0.22925f
+C3 in vdd 0.04886f
+C4 out a_15_18# 0.05361f
+C5 out Vss 0.17466f
+C6 in Vss 0.22793f
+C7 vdd Vss 1.38852f
+C8 a_15_18# Vss 0.55718f
+.ends
+
+* Instantiate buffer and load
+X1 in out vdd 0 BUFFER
+
+* Load inverter (same as your original INVX1)
+Xload_p out2 out vdd vdd sky130_fd_pr__pfet_01v8 l=0.15 w=1.24 as=0.371 ad=0.371 ps=3.07 pd=3.07
+Xload_n out2 out 0 0 sky130_fd_pr__nfet_01v8 l=0.15 w=0.42 as=0.126 ad=0.126 ps=1.44 pd=1.44
+
+* Simulation command
+.tran 1ps 4ns 0 1p
+
+.control
+run
+
+* Save data to CSV
+wrdata buffer_pex_data.csv in out out2
+
+* Automatic rise/fall time measurements for buffer output
+meas tran trise trig out val=0.18 rise=2 targ out val=1.44 rise=2
+meas tran tfall trig out val=1.62 fall=2 targ out val=0.36 fall=2
+
+* Propagation delay measurements (input to buffer output)
+meas tran tphl trig in val=0.9 fall=1 targ out val=0.9 fall=1
+meas tran tplh trig in val=0.9 rise=2 targ out val=0.9 rise=2
+let tpd = (tphl + tplh)/2
+
+* Print results
+print trise tfall tpd
+echo "=== BUFFER PEX SIMULATION RESULTS ==="
+echo "Rise Time (20%-80%): " trise
+echo "Fall Time (80%-20%): " tfall
+echo "Propagation Delay: " tpd
+echo "=== COMPARISON WITH ORIGINAL (no parasitics) ==="
+echo "Original Rise Time: [your original value]"
+echo "Original Fall Time: [your original value]"
+echo "Original Prop Delay: [your original value]"
+
+* Show plot
+plot in out out2
+.endc
+.end

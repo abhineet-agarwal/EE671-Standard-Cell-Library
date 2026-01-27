@@ -1,0 +1,15 @@
+* NGSPICE file created from buffer2.ext - technology: sky130A
+
+X0 a_15_18# in vdd vdd sky130_fd_pr__pfet_01v8 ad=0.378 pd=3.12 as=0.378 ps=3.12 w=1.26 l=0.15
+X1 out a_15_18# Vss Vss sky130_fd_pr__nfet_01v8 ad=0.126 pd=1.44 as=0.126 ps=1.44 w=0.42 l=0.15
+X2 out a_15_18# vdd vdd sky130_fd_pr__pfet_01v8 ad=0.378 pd=3.12 as=0.378 ps=3.12 w=1.26 l=0.15
+X3 a_15_18# in Vss Vss sky130_fd_pr__nfet_01v8 ad=0.126 pd=1.44 as=0.126 ps=1.44 w=0.42 l=0.15
+C0 out vdd 0.12461f
+C1 in a_15_18# 0.05634f
+C2 vdd a_15_18# 0.22925f
+C3 in vdd 0.04886f
+C4 out a_15_18# 0.05361f
+C5 out Vss 0.17466f
+C6 in Vss 0.22793f
+C7 vdd Vss 1.38852f
+C8 a_15_18# Vss 0.55718f
