@@ -39,12 +39,6 @@ Each cell was characterized across a 7×7 matrix of input slew rates and output 
 - Input capacitance
 - Leakage power
 
-## My Contributions
-
-- Generated `.lib` characterization file for BUF and AND2B cells
-- Generated Verilog behavioral model for BUF
-- Report writing
-
 ## Repository Structure
 
 ```
