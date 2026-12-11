@@ -55,3 +55,7 @@ EE671_Project_Group4.pdf  # Project report
 
 - [SkyWater 130nm PDK](https://github.com/google/skywater-pdk)
 - [Magic VLSI](http://opencircuitdesign.com/magic/)
+
+## Extras
+
+`extras/` holds the Project 1 report PDFs and library documentation drafts.
